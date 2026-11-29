@@ -58,6 +58,15 @@
             const text = `Salom! Men ${packageName} (${price}) sotib olmoqchiman.\nMening PUBG ID: ${id}`;
             window.open(`https://t.me{adminUsername}?text=${encodeURIComponent(text)}`, '_blank');
         }
+       <script>
+        function buyUC(packageName, price) {
+            const id = document.getElementById('playerId').value;
+            if (!id) { alert("Iltimos, avval PUBG ID raqamingizni kiriting!"); return; }
+            const adminUsername = "qizlar_ajali";
+            const text = `Salom! Men ${packageName} (${price}) sotib olmoqchiman.\nMening PUBG ID: ${id}`;
+            window.open(`https://t.me{adminUsername}?text=${encodeURIComponent(text)}`, '_blank');
+        }
     </script>
+
 </body>
 </html>
