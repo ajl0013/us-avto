@@ -10,11 +10,13 @@
         header h1 { margin: 0; color: #f59e0b; font-size: 32px; text-transform: uppercase; }
         .id-box { max-width: 400px; margin: 25px auto 10px; padding: 15px; background: #1e293b; border-radius: 10px; border: 1px solid #334155; }
         .id-box input { width: 85%; padding: 12px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: white; font-size: 16px; text-align: center; }
-        .container { max-width: 900px; margin: 20px auto 50px; padding: 0 20px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .container { max-width: 900px; margin: 20px auto 40px; padding: 0 20px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
         .card { background: #1e293b; padding: 25px 20px; border-radius: 12px; border: 1px solid #334155; }
         .uc-amount { font-size: 24px; font-weight: bold; }
         .price { color: #f59e0b; font-size: 20px; font-weight: bold; margin: 15px 0; }
-        .btn { display: inline-block; background: #f59e0b; color: #0b0f19; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 15px; }
+        .btn { display: inline-block; background: #f59e0b; color: #0b0f19; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 15px; text-decoration: none; }
+        footer { margin-top: 30px; padding: 20px; background: #0f172a; border-top: 1px solid #1e293b; }
+        .tg-link { color: #38bdf8; text-decoration: none; font-weight: bold; font-size: 16px; }
     </style>
 </head>
 <body>
@@ -43,15 +45,19 @@
             <button class="btn" onclick="buyUC('660 UC', '122,000 so\'m')">Sotib olish</button>
         </div>
     </div>
+
+    <footer>
+        <p>Rasmiy Telegram kanalimiz: <a href="https://t.me" target="_blank" class="tg-link">@qizlar_ajali N1</a></p>
+    </footer>
+
     <script>
         function buyUC(packageName, price) {
             const id = document.getElementById('playerId').value;
             if (!id) { alert("Iltimos, avval PUBG ID raqamingizni kiriting!"); return; }
-            const adminUsername = "admin_username";
+            const adminUsername = "qizlar_ajali";
             const text = `Salom! Men ${packageName} (${price}) sotib olmoqchiman.\nMening PUBG ID: ${id}`;
             window.open(`https://t.me{adminUsername}?text=${encodeURIComponent(text)}`, '_blank');
         }
     </script>
 </body>
 </html>
-
