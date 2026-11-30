@@ -59,8 +59,14 @@
                 return;
             }
             var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman.\nMening PUBG ID: " + id + "\nKanal: @qizlar_ajali";
-            var siteUrl = window.location.href;
-            window.location.href = "tg://msg_url?url=" + encodeURIComponent(siteUrl) + "&text=" + encodeURIComponent(text);
+            
+            // Matnni xotiraga nusxalash
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text);
+            }
+            
+            // Telefonda ilovani, kompyuterda esa Telegram sahifasini ochish
+            window.open("https://t.me" + encodeURIComponent("https://ajl0013.github.io/us-avto/") + "&text=" + encodeURIComponent(text), "_blank");
         }
     </script>
 </body>
