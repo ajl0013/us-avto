@@ -14,7 +14,8 @@
         .card { background: #1e293b; padding: 25px 20px; border-radius: 12px; border: 1px solid #334155; }
         .uc-amount { font-size: 24px; font-weight: bold; }
         .price { color: #f59e0b; font-size: 20px; font-weight: bold; margin: 15px 0; }
-        .btn { display: inline-block; background: #f59e0b; color: #0b0f19; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 15px; text-decoration: none; }
+        .btn { display: inline-block; background: #f59e0b; color: #0b0f19; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 15px; }
+        .btn:hover { background: #d97706; }
         footer { margin-top: 30px; padding: 20px; background: #0f172a; border-top: 1px solid #1e293b; }
         .tg-link { color: #38bdf8; text-decoration: none; font-weight: bold; font-size: 16px; }
     </style>
@@ -32,17 +33,17 @@
         <div class="card">
             <div class="uc-amount">60 UC</div>
             <div class="price">13,000 so'm</div>
-            <button class="btn" onclick="buyUC('60 UC', '13,000 so\'m')">Sotib olish</button>
+            <button type="button" class="btn" onclick="buyUC('60 UC', '13,000 som')">Sotib olish</button>
         </div>
         <div class="card">
             <div class="uc-amount">325 UC</div>
             <div class="price">62,000 so'm</div>
-            <button class="btn" onclick="buyUC('325 UC', '62,000 so\'m')">Sotib olish</button>
+            <button type="button" class="btn" onclick="buyUC('325 UC', '62,000 som')">Sotib olish</button>
         </div>
         <div class="card">
             <div class="uc-amount">660 UC</div>
             <div class="price">122,000 so'm</div>
-            <button class="btn" onclick="buyUC('660 UC', '122,000 so\'m')">Sotib olish</button>
+            <button type="button" class="btn" onclick="buyUC('660 UC', '122,000 som')">Sotib olish</button>
         </div>
     </div>
 
@@ -52,23 +53,14 @@
 
     <script>
         function buyUC(packageName, price) {
-            const id = document.getElementById('playerId').value;
-            if (!id) { alert("Iltimos, avval PUBG ID raqamingizni kiriting!"); return; }
-            const adminUsername = "qizlar_ajali";
-            const text = `Salom! Men ${packageName} (${price}) sotib olmoqchiman.\nMening PUBG ID: ${id}`;
-            window.open(`https://t.me{adminUsername}?text=${encodeURIComponent(text)}`, '_blank');
-        }
-       <script>
-           <script>
-        function buyUC(packageName, price) {
             var id = document.getElementById('playerId').value;
-            if (!id) { alert("Iltimos, avval PUBG ID raqamingizni kiriting!"); return; }
+            if (!id) {
+                alert("Iltimos, avval PUBG ID raqamingizni kiriting!");
+                return;
+            }
             var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman. Mening PUBG ID: " + id;
-            window.open("https://t.me" + encodeURIComponent(text), "_blank");
+            window.location.href = "https://t.me?text=" + encodeURIComponent(text);
         }
     </script>
-
-    </script>
-
 </body>
 </html>
