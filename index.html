@@ -58,8 +58,9 @@
                 alert("Iltimos, avval PUBG ID raqamingizni kiriting!");
                 return;
             }
-            var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman. Mening PUBG ID: " + id;
-            window.location.href = "https://t.me?text=" + encodeURIComponent(text);
+            var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman.\nMening PUBG ID: " + id + "\nKanal: @qizlar_ajali";
+            var siteUrl = window.location.href;
+            window.location.href = "https://t.me" + encodeURIComponent(siteUrl) + "&text=" + encodeURIComponent(text);
         }
     </script>
 </body>
