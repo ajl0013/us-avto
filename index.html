@@ -17,8 +17,12 @@
         .btn { display: inline-block; background: #f59e0b; color: #0b0f19; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 15px; }
         .btn:hover { background: #d97706; }
         #orderModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; }
-        .modal-content { background: #1e293b; padding: 25px; border-radius: 12px; max-width: 380px; width: 90%; border: 2px solid #f59e0b; }
-        textarea { width: 90%; height: 90px; background: #0f172a; color: #38bdf8; border: 1px solid #475569; border-radius: 6px; padding: 10px; margin: 15px 0; font-size: 14px; }
+        .modal-content { background: #1e293b; padding: 25px; border-radius: 12px; max-width: 400px; width: 90%; border: 2px solid #f59e0b; }
+        .payment-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin: 12px 0; }
+        .card-num { font-size: 18px; font-weight: bold; color: #4ade80; letter-spacing: 1px; margin: 5px 0; }
+        .copy-card-btn { background: #334155; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 12px; margin-top: 5px; }
+        .copy-card-btn:hover { background: #475569; }
+        textarea { width: 90%; height: 85px; background: #0f172a; color: #38bdf8; border: 1px solid #475569; border-radius: 6px; padding: 10px; margin: 10px 0; font-size: 13px; }
         footer { margin-top: 30px; padding: 20px; background: #0f172a; border-top: 1px solid #1e293b; }
         .tg-link { color: #38bdf8; text-decoration: none; font-weight: bold; font-size: 16px; }
     </style>
@@ -52,17 +56,26 @@
 
     <div id="orderModal">
         <div class="modal-content">
-            <h3 style="color: #f59e0b; margin-top: 0;">Buyurtma tayyor!</h3>
-            <p style="font-size: 14px;">Quyidagi matnni nusxalab Telegramingizga yuboring:</p>
+            <h3 style="color: #f59e0b; margin-top: 0;">To'lov va Buyurtma</h3>
+            
+            <div class="payment-box">
+                <div style="font-size: 12px; color: #94a3b8;">To'lov uchun karta raqami:</div>
+                <div class="card-num" id="cardNumber">8600 0000 0000 0000</div>
+                <div style="font-size: 13px; color: #e2e8f0;">Karta egasi: <b>ISM FAMILIYA</b></div>
+                <button type="button" class="copy-card-btn" onclick="copyCard()">Karta raqamini nusxalash</button>
+                <div id="cardCopyStatus" style="color: #4ade80; font-size: 12px; display: none; margin-top: 5px;">Karta raqami nusxalandi!</div>
+            </div>
+
+            <p style="font-size: 13px; margin-bottom: 5px;">To'lov qilib, quyidagi matn va chekni Telegramga yuboring:</p>
             <textarea id="orderText" readonly></textarea><br>
-            <button type="button" class="btn" onclick="copyTextOnly()">Matnni nusxalash</button>
-            <p id="copyStatus" style="color: #4ade80; font-size: 13px; display: none; margin-top: 10px;">Nusxalandi! Endi Telegram ilovasini ochib kerakli chatga tashlang.</p>
-            <p style="margin-bottom: 0; margin-top: 15px;"><a href="#" onclick="closeModal()" style="color: #94a3b8; font-size: 13px;">Yopish</a></p>
+            <button type="button" class="btn" onclick="copyTextOnly()">Buyurtma matnini nusxalash</button>
+            <p id="copyStatus" style="color: #4ade80; font-size: 13px; font-weight: bold; display: none; margin-top: 10px;">✅ Matn nusxalandi! Endi Telegramga tashlang.</p>
+            <p style="margin-bottom: 0; margin-top: 12px;"><a href="#" onclick="closeModal()" style="color: #94a3b8; font-size: 13px;">Yopish</a></p>
         </div>
     </div>
 
     <footer>
-        <p>Rasmiy Telegram kanalimiz: <a href="tg://resolve?domain=qizlar_ajali" class="tg-link">@qizlar_ajali N1</a></p>
+        <p>Rasmiy Telegram kanalimiz: <span class="tg-link">@qizlar_ajali N1</span></p>
     </footer>
 
     <script>
@@ -72,10 +85,17 @@
                 alert("Iltimos, avval PUBG ID raqamingizni kiriting!");
                 return;
             }
-            var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman.\nMening PUBG ID: " + id + "\nKanal: @qizlar_ajali";
+            var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman.\nMening PUBG ID: " + id + "\nTo'lov chekini ham yuboraman.\nKanal: @qizlar_ajali";
             document.getElementById('orderText').value = text;
             document.getElementById('copyStatus').style.display = 'none';
+            document.getElementById('cardCopyStatus').style.display = 'none';
             document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function copyCard() {
+            var cardNum = document.getElementById("cardNumber").innerText.replace(/\s+/g, '');
+            navigator.clipboard.writeText(cardNum);
+            document.getElementById('cardCopyStatus').style.display = 'block';
         }
 
         function copyTextOnly() {
@@ -84,9 +104,6 @@
             copyText.setSelectionRange(0, 99999);
             document.execCommand("copy");
             document.getElementById('copyStatus').style.display = 'block';
-            
-            // Kompyuter yoki telefondagi Telegram ilovasini to'g'ridan-to'g'ri chaqirish
-            window.location.href = "tg://msg_url?url=https://github.io" + encodeURIComponent(copyText.value);
         }
 
         function closeModal() {
