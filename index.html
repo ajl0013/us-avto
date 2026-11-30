@@ -16,7 +16,7 @@
         .price { color: #f59e0b; font-size: 20px; font-weight: bold; margin: 15px 0; }
         .btn { display: inline-block; background: #f59e0b; color: #0b0f19; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; border: none; font-size: 15px; }
         .btn:hover { background: #d97706; }
-        #orderModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+        #orderModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; }
         .modal-content { background: #1e293b; padding: 25px; border-radius: 12px; max-width: 380px; width: 90%; border: 2px solid #f59e0b; }
         textarea { width: 90%; height: 90px; background: #0f172a; color: #38bdf8; border: 1px solid #475569; border-radius: 6px; padding: 10px; margin: 15px 0; font-size: 14px; }
         footer { margin-top: 30px; padding: 20px; background: #0f172a; border-top: 1px solid #1e293b; }
@@ -53,10 +53,11 @@
     <div id="orderModal">
         <div class="modal-content">
             <h3 style="color: #f59e0b; margin-top: 0;">Buyurtma tayyor!</h3>
-            <p style="font-size: 14px;">Quyidagi matnni nusxalab Telegram orqali yuboring:</p>
+            <p style="font-size: 14px;">Quyidagi matnni nusxalab Telegramingizga yuboring:</p>
             <textarea id="orderText" readonly></textarea><br>
-            <button type="button" class="btn" onclick="copyAndOpen()">Nusxalash va Telegramga o'tish</button>
-            <p style="margin-bottom: 0; margin-top: 15px;"><a href="#" onclick="document.getElementById('orderModal').style.display='none'" style="color: #94a3b8; font-size: 13px;">Yopish</a></p>
+            <button type="button" class="btn" onclick="copyTextOnly()">Matnni nusxalash</button>
+            <p id="copyStatus" style="color: #4ade80; font-size: 13px; display: none; margin-top: 10px;">Nusxalandi! Endi Telegram ilovasini ochib kerakli chatga tashlang.</p>
+            <p style="margin-bottom: 0; margin-top: 15px;"><a href="#" onclick="closeModal()" style="color: #94a3b8; font-size: 13px;">Yopish</a></p>
         </div>
     </div>
 
@@ -73,24 +74,23 @@
             }
             var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman.\nMening PUBG ID: " + id + "\nKanal: @qizlar_ajali";
             document.getElementById('orderText').value = text;
+            document.getElementById('copyStatus').style.display = 'none';
             document.getElementById('orderModal').style.display = 'flex';
         }
 
-        function copyAndOpen() {
+        function copyTextOnly() {
             var copyText = document.getElementById("orderText");
             copyText.select();
             copyText.setSelectionRange(0, 99999);
             document.execCommand("copy");
+            document.getElementById('copyStatus').style.display = 'block';
             
-            var text = copyText.value;
-            var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-            
-            if (isMobile) {
-                window.location.href = "tg://msg_url?url=" + encodeURIComponent("https://ajl0013.github.io/us-avto/") + "&text=" + encodeURIComponent(text);
-            } else {
-                alert("Matn nusxalandi! Endi Telegram Web ochiladi, kerakli chatga kirib Ctrl+V ni bosing.");
-                window.open("https://telegram.org", "_blank");
-            }
+            // Kompyuter yoki telefondagi Telegram ilovasini to'g'ridan-to'g'ri chaqirish
+            window.location.href = "tg://msg_url?url=https://github.io" + encodeURIComponent(copyText.value);
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
         }
     </script>
 </body>
