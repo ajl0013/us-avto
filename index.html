@@ -60,7 +60,7 @@
             }
             var text = "Salom! Men " + packageName + " (" + price + ") sotib olmoqchiman.\nMening PUBG ID: " + id + "\nKanal: @qizlar_ajali";
             var siteUrl = window.location.href;
-            window.location.href = "https://t.me" + encodeURIComponent(siteUrl) + "&text=" + encodeURIComponent(text);
+            window.location.href = "tg://msg_url?url=" + encodeURIComponent(siteUrl) + "&text=" + encodeURIComponent(text);
         }
     </script>
 </body>
