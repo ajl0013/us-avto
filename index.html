@@ -61,7 +61,7 @@
     </div>
 
     <footer>
-        <p>Rasmiy Telegram kanalimiz: <a href="https://t.me" target="_blank" class="tg-link">@qizlar_ajali N1</a></p>
+        <p>Rasmiy Telegram kanalimiz: <a href="tg://resolve?domain=qizlar_ajali" class="tg-link">@qizlar_ajali N1</a></p>
     </footer>
 
     <script>
@@ -79,9 +79,18 @@
         function copyAndOpen() {
             var copyText = document.getElementById("orderText");
             copyText.select();
+            copyText.setSelectionRange(0, 99999);
             document.execCommand("copy");
-            alert("Matn nusxalandi! Endi Telegramni ochib yuboring.");
-            window.open("https://telegram.org", "_blank");
+            
+            var text = copyText.value;
+            var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                window.location.href = "tg://msg_url?url=" + encodeURIComponent("https://ajl0013.github.io/us-avto/") + "&text=" + encodeURIComponent(text);
+            } else {
+                alert("Matn nusxalandi! Endi Telegram Web ochiladi, kerakli chatga kirib Ctrl+V ni bosing.");
+                window.open("https://telegram.org", "_blank");
+            }
         }
     </script>
 </body>
